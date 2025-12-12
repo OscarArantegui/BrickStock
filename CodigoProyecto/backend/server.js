@@ -1,0 +1,20 @@
+// backend/server.js
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Middleware
+app.use(cors()); // Permite peticiones desde Flutter
+app.use(express.json());
+
+// Ruta de prueba
+app.get('/', (req, res) => {
+  res.json({ message: 'Backend de BrickStock funcionando correctamente 🚀' });
+});
+
+app.listen(PORT, () => {
+  console.log(`Servidor escuchando en http://localhost:${PORT}`);
+});
